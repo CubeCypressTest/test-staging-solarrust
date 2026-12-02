@@ -1,0 +1,131 @@
+eval_questions:
+  # ── Orders ──────────────────────────────────────────────────────────────────
+
+  - name: total_order_count
+    question: How many orders are there in total?
+    sql: |
+      SELECT MEASURE(orders_view.count) FROM orders_view LIMIT 1
+
+  - name: completed_vs_pending_orders
+    question: How many orders are completed versus still pending?
+    sql: |
+      SELECT
+        MEASURE(orders_view.completed_orders),
+        MEASURE(orders_view.pending_orders)
+      FROM orders_view
+      LIMIT 1
+
+  - name: orders_by_status
+    question: How many orders are in each status?
+    sql: |
+      SELECT
+        orders_view.status,
+        MEASURE(orders_view.count)
+      FROM orders_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
+
+  - name: orders_by_status_category
+    question: Break down orders by status category — Fulfilled vs Pending.
+    sql: |
+      SELECT
+        orders_view.status_category,
+        MEASURE(orders_view.count)
+      FROM orders_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
+
+  - name: avg_order_completion_time
+    question: What is the average time it takes to complete an order?
+    sql: |
+      SELECT MEASURE(orders_view.avg_completion_time) FROM orders_view LIMIT 1
+
+  # ── Geography & Fulfilment ───────────────────────────────────────────────────
+
+  - name: orders_by_region
+    question: Which customer region has the most orders?
+    sql: |
+      SELECT
+        orders_view.users_region,
+        MEASURE(orders_view.count)
+      FROM orders_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
+
+  - name: completed_and_pending_orders_by_region
+    question: How do completed and pending orders compare across customer regions?
+    sql: |
+      SELECT
+        business_intelligence_view.users_region,
+        MEASURE(business_intelligence_view.completed_orders),
+        MEASURE(business_intelligence_view.pending_orders)
+      FROM business_intelligence_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
+
+  - name: orders_by_customer_gender
+    question: How many orders were placed by male versus female customers?
+    sql: |
+      SELECT
+        orders_view.users_gender,
+        MEASURE(orders_view.count)
+      FROM orders_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
+
+  # ── Users ────────────────────────────────────────────────────────────────────
+
+  - name: total_users
+    question: How many customers are there?
+    sql: |
+      SELECT MEASURE(users_view.count) FROM users_view LIMIT 1
+
+  - name: average_customer_age
+    question: What is the average age of customers?
+    sql: |
+      SELECT MEASURE(users_view.average_age) FROM users_view LIMIT 1
+
+  - name: users_by_age_group
+    question: How are customers distributed across age groups?
+    sql: |
+      SELECT
+        users_view.age_group,
+        MEASURE(users_view.count)
+      FROM users_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
+
+  - name: users_by_country
+    question: Which countries are customers from?
+    sql: |
+      SELECT
+        users_view.country,
+        MEASURE(users_view.count)
+      FROM users_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
+
+  # ── Products ─────────────────────────────────────────────────────────────────
+
+  - name: total_product_count
+    question: How many products are in the catalog?
+    sql: |
+      SELECT MEASURE(products_view.count) FROM products_view LIMIT 1
+
+  - name: products_by_category
+    question: How many products are in each product category?
+    sql: |
+      SELECT
+        products_view.product_categories_name,
+        MEASURE(products_view.count)
+      FROM products_view
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 5000
